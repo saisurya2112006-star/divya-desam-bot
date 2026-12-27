@@ -42,7 +42,13 @@
     "posture": "Reclining (East)",
     "importance": "Trimurti Sthalam where Brahma, Vishnu, and Shiva reside together. Here Mahalakshmi offered alms (bhiksha) to free Shiva from Brahmahatya Dosham.",
     "maps_url": "https://maps.google.com/?q=Uthamar+Kovil+Trichy",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Uthamarkovil_(4).jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Uthamarkovil_(4).jpg"
+    }
   },
   {
     "number": 4,
@@ -55,7 +61,13 @@
     "posture": "Standing (East)",
     "importance": "Ancient rock-cut temple older than Srirangam, famous for its Swastika-shaped stepped well built during the Pallava era.",
     "maps_url": "https://maps.google.com/?q=Pundarikaksha+Perumal+Temple+Thiruvellarai",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvellarai_(1).jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Thiruvellarai_(1).jpg"
+    }
   },
   {
     "number": 5,
@@ -68,7 +80,13 @@
     "posture": "Reclining (East)",
     "importance": "Located on the banks of the Kollidam River; revered by Sage Valmiki and praised by Thirumalisai Azhwar.",
     "maps_url": "https://maps.google.com/?q=Sundararaja+Perumal+Temple+Anbil",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiruanbil2.jpg?width=1200",
+    "image_credit": {
+      "author": "Mohan Krishnan",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tiruanbil2.jpg"
+    }
   },
   {
     "number": 6,
