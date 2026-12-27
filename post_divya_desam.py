@@ -1,4 +1,5 @@
 import json
+import re
 import os
 import sys
 import urllib.parse
@@ -148,6 +149,15 @@ embed = {
 }
 if image_url:
     embed["image"] = {"url": image_url}
+    credit = desam.get("image_credit") or {}
+    if credit.get("author") and credit.get("license") and credit.get("source_url"):
+        license_link = credit.get("license_url", "")
+        license_text = f'[{credit["license"]}]({license_link})' if license_link else credit["license"]
+        fields.append({
+            "name": "Photo credit",
+            "value": f'{credit["author"]} • [Source]({credit["source_url"]}) • {license_text}',
+            "inline": False,
+        })
 else:
     print(f'No verified image found for #{desam["number"]} {desam["name"]}; posting without an image.')
 
