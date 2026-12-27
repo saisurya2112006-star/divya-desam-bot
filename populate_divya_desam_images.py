@@ -1,91 +1,158 @@
 import json
+import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 
 DATA_FILE = "divya_desams.json"
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "DivyaDesamImageCurator/1.0 (repository image prefill)"
+# Identify the project and provide a public contact URL, as required by Wikimedia.
+UA = "DivyaDesamImageCurator/1.1 (https://github.com/saisurya2112006-star/divya-desam-bot)"
+MIN_REQUEST_INTERVAL = 6.5
+_last_request = 0.0
 
 def api(params):
+    global _last_request
+    params = {**params, "format": "json", "maxlag": 5}
     url = API + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(9):
+        wait = MIN_REQUEST_INTERVAL - (time.monotonic() - _last_request)
+        if wait > 0:
+            time.sleep(wait)
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": UA, "Accept": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=40) as response:
+                _last_request = time.monotonic()
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            _last_request = time.monotonic()
+            if exc.code not in (429, 503) or attempt == 8:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            delay = None
+            if retry_after:
+                try:
+                    delay = max(1, int(retry_after))
+                except ValueError:
+                    try:
+                        delay = max(1, (parsedate_to_datetime(retry_after) - datetime.now(timezone.utc)).total_seconds())
+                    except Exception:
+                        delay = None
+            if delay is None:
+                delay = min(300, 15 * (2 ** attempt))
+            print(f"Wikimedia returned HTTP {exc.code}; respecting backoff for {delay:.0f}s (attempt {attempt + 1}/9).", flush=True)
+            time.sleep(delay)
+    raise RuntimeError("Wikimedia API retry limit reached")
 
 def words(text):
-    ignored = {"thiru", "temple", "perumal", "kovil", "sri", "shri", "the", "and", "of", "at", "in", "divya", "desam"}
+    ignored = {
+        "thiru", "temple", "perumal", "kovil", "sri", "shri", "the",
+        "and", "of", "at", "in", "divya", "desam", "nadu", "near"
+    }
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 4 and w not in ignored}
 
+def license_is_reusable_without_credit(meta):
+    short = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
+    # Discord posts do not currently show image credits. Only select no-attribution
+    # licences; never silently use CC BY / CC BY-SA files.
+    return bool(re.search(r"public\s*domain|\bCC0\b|\bPDM\b", short, re.I))
+
 def find_image(item):
-    if item.get("region") == "Celestial (Vinnulagam)":
+    is_celestial = item.get("region") == "Celestial (Vinnulagam)"
+    if is_celestial:
         query = "Kshira Sagara Vishnu Anantashayana" if item["number"] == 107 else "Vaikuntha Vishnu traditional painting"
-        required = set()
+        anchors = set()
     else:
-        query = f'{item["name"]} {item["perumal"]} {item["location"]} Vishnu temple'
-        required = words(item["name"] + " " + item["perumal"] + " " + item["location"])
-    try:
-        data = api({
-            "action": "query", "list": "search", "srnamespace": 6,
-            "srsearch": query, "srlimit": 20, "format": "json"
-        })
-        candidates = []
-        for hit in data.get("query", {}).get("search", []):
-            title = hit.get("title", "")
-            if not title.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-                continue
-            title_words = words(title)
-            overlap = len(required & title_words)
-            if required and overlap == 0:
-                continue
-            candidates.append((overlap, title))
-        candidates.sort(reverse=True)
-        for _, title in candidates:
-            info_data = api({
-                "action": "query", "titles": title, "prop": "imageinfo",
-                "iiprop": "url|extmetadata", "iiurlwidth": 1200, "format": "json"
-            })
-            for page in info_data.get("query", {}).get("pages", {}).values():
-                infos = page.get("imageinfo", [])
-                if not infos:
-                    continue
-                info = infos[0]
-                meta = info.get("extmetadata", {})
-                license_name = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", ""))
-                # With no visible attribution in Discord, only use files whose stated
-                # licence does not require attribution.
-                if not re.search(r"public domain|CC0|PDM", license_name, re.I):
-                    continue
-                url = info.get("thumburl") or info.get("url", "")
-                if url.startswith("https://"):
-                    return url
-    except Exception as exc:
-        print(f'#{item.get("number")} lookup error: {exc}')
+        query = " ".join([
+            item.get("name", ""),
+            item.get("original_name", ""),
+            item.get("perumal", ""),
+            item.get("location", ""),
+            "Vishnu temple"
+        ])
+        anchors = words(" ".join([
+            item.get("name", ""),
+            item.get("original_name", ""),
+            item.get("location", "")
+        ]))
+    data = api({
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": query,
+        "gsrnamespace": 6,
+        "gsrlimit": 20,
+        "prop": "imageinfo",
+        "iiprop": "url|extmetadata",
+        "iiurlwidth": 1200,
+    })
+    pages = data.get("query", {}).get("pages", [])
+    if isinstance(pages, dict):
+        pages = list(pages.values())
+    ranked = []
+    for page in pages:
+        title = page.get("title", "")
+        title_words = words(title)
+        overlap = len(anchors & title_words)
+        if not is_celestial and overlap == 0:
+            continue
+        infos = page.get("imageinfo", [])
+        if not infos:
+            continue
+        info = infos[0]
+        meta = info.get("extmetadata", {})
+        if not license_is_reusable_without_credit(meta):
+            continue
+        url = info.get("thumburl") or info.get("url", "")
+        if not url.startswith("https://"):
+            continue
+        ranked.append((overlap, url, title))
+    ranked.sort(key=lambda x: x[0], reverse=True)
+    if ranked:
+        score, url, title = ranked[0]
+        print(f"Selected for #{item['number']} {item['name']}: {title} (name/location match={score})", flush=True)
+        return url
     return ""
 
 with open(DATA_FILE, encoding="utf-8") as f:
     desams = json.load(f)
 
+# Optional small-batch mode for safe manual testing. Default is the full list.
+limit = int(os.environ.get("MAX_ITEMS", "0") or "0")
+processed = 0
 added = 0
 missing = []
 for item in desams:
     if item.get("image_url"):
         continue
-    url = find_image(item)
-    if url:
-        item["image_url"] = url
-        added += 1
-        print(f'Added image for #{item["number"]}: {item["name"]}')
-    else:
-        missing.append(f'#{item["number"]} {item["name"]}')
-    time.sleep(0.15)
+    if limit and processed >= limit:
+        break
+    processed += 1
+    try:
+        url = find_image(item)
+        if url:
+            item["image_url"] = url
+            added += 1
+            print(f"Added image for #{item['number']}: {item['name']}", flush=True)
+        else:
+            missing.append(f"#{item['number']} {item['name']}")
+            print(f"No verified no-credit image found for #{item['number']}: {item['name']}", flush=True)
+    except Exception as exc:
+        missing.append(f"#{item['number']} {item['name']} (lookup error: {exc})")
+        print(f"#{item['number']} lookup error: {exc}", flush=True)
+    # Save after each item so progress survives an interrupted run.
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(desams, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
-with open(DATA_FILE, "w", encoding="utf-8") as f:
-    json.dump(desams, f, ensure_ascii=False, indent=2)
-    f.write("\n")
-
-print(f"New images added: {added}; still missing: {len(missing)}")
+total_with_images = sum(bool(x.get("image_url")) for x in desams)
+print(f"Processed this run: {processed}; added: {added}; total with images: {total_with_images}/{len(desams)}; missing: {len(desams) - total_with_images}", flush=True)
 if missing:
-    print("Needs manual image selection:")
-    print("\n".join(missing))
+    print("Still missing or needing manual review:", flush=True)
+    print("\n".join(missing), flush=True)
