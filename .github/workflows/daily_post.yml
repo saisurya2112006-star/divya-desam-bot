@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Validate Python syntax
+        run: python -m py_compile post_divya_desam.py
+
       - name: Post today's Divya Desam
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
