@@ -1,7 +1,5 @@
-import html
 import json
 import os
-import re
 import sys
 import urllib.parse
 import urllib.request
@@ -23,13 +21,6 @@ def api_json(base_url, params, timeout=15):
         return json.loads(response.read().decode("utf-8"))
 
 
-def clean_metadata(value):
-    if not value:
-        return ""
-    value = re.sub(r"<[^>]+>", " ", str(value))
-    return re.sub(r"\s+", " ", html.unescape(value)).strip()
-
-
 def meaningful_words(value):
     ignored = {
         "thiru", "thir", "temple", "perumal", "kovil", "kovil", "sri",
@@ -42,7 +33,7 @@ def meaningful_words(value):
 
 
 def fetch_commons_image(desam):
-    """Find a temple-specific Commons image and retain its attribution details."""
+    """Find a relevant temple-specific image on Wikimedia Commons."""
     if desam.get("region") == "Celestial (Vinnulagam)":
         if desam["number"] == 107:
             searches = ["Kshira Sagara Vishnu Anantashayana painting"]
@@ -103,27 +94,11 @@ def fetch_commons_image(desam):
                     if not image_url.startswith("https://"):
                         continue
 
-                    metadata = info.get("extmetadata", {})
-                    artist = clean_metadata(
-                        metadata.get("Artist", {}).get("value", "")
-                    )
-                    license_name = clean_metadata(
-                        metadata.get("LicenseShortName", {}).get("value", "")
-                    )
-                    description_url = info.get("descriptionurl", "")
-                    credit_parts = []
-                    if artist:
-                        credit_parts.append(artist[:180])
-                    if license_name:
-                        credit_parts.append(license_name[:80])
-                    credit = " · ".join(credit_parts) or "Wikimedia Commons"
-                    if description_url:
-                        credit = f"[{credit}]({description_url})"
-                    return image_url, credit
+                    return image_url
         except Exception as error:
             print(f"Commons lookup skipped for '{search_text}': {error}")
 
-    return "", ""
+    return ""
 
 
 
@@ -146,9 +121,8 @@ desam = data[idx]
 
 # Prefer an explicitly supplied image; otherwise find a relevant Commons image.
 image_url = desam.get("image_url", "").strip()
-image_credit = ""
 if not image_url:
-    image_url, image_credit = fetch_commons_image(desam)
+    image_url = fetch_commons_image(desam)
 
 importance_text = desam.get("importance", "A sacred Divya Desam praised by the Azhwars.")
 if len(importance_text) > 1024:
@@ -161,8 +135,6 @@ fields = [
     {"name": "Importance & Sthala Puranam", "value": importance_text, "inline": False},
     {"name": "Google Maps", "value": f'[Open temple location]({desam["maps_url"]})', "inline": False},
 ]
-if image_credit:
-    fields.append({"name": "Image credit", "value": image_credit[:1024], "inline": False})
 
 embed = {
     "title": f'Divya Desam #{desam["number"]}: {desam["name"]}',
