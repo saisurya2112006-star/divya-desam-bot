@@ -126,36 +126,6 @@ def fetch_commons_image(desam):
     return "", ""
 
 
-def fetch_wiki_summary(temple_name, perumal_name):
-    """Fetch a short Wikipedia introduction; never use its image as an unverified fallback."""
-    for query in (
-        f"{temple_name} {perumal_name} temple",
-        f"{temple_name} temple",
-    ):
-        try:
-            data = api_json(
-                "https://en.wikipedia.org/w/api.php",
-                {
-                    "action": "query",
-                    "generator": "search",
-                    "gsrsearch": query,
-                    "gsrlimit": 1,
-                    "prop": "extracts",
-                    "exintro": 1,
-                    "explaintext": 1,
-                    "exsentences": 4,
-                    "format": "json",
-                },
-            )
-            pages = data.get("query", {}).get("pages", {})
-            for page in pages.values():
-                extract = page.get("extract", "").strip()
-                if extract:
-                    return extract
-        except Exception as error:
-            print(f"Wikipedia summary lookup skipped for '{query}': {error}")
-    return ""
-
 
 with open(DATA_FILE, "r", encoding="utf-8") as file:
     data = json.load(file)
@@ -180,10 +150,7 @@ image_credit = ""
 if not image_url:
     image_url, image_credit = fetch_commons_image(desam)
 
-wiki_summary = fetch_wiki_summary(desam["name"], desam["perumal"])
 importance_text = desam.get("importance", "A sacred Divya Desam praised by the Azhwars.")
-if wiki_summary and len(importance_text) < 250:
-    importance_text += "\n\n" + wiki_summary
 if len(importance_text) > 1024:
     importance_text = importance_text[:1020] + "..."
 
