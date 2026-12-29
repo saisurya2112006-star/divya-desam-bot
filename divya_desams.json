@@ -105,7 +105,13 @@
     "posture": "Reclining (West)",
     "importance": "One of the Pancharanga Kshetrams. The Lord holds a vessel of appam; this is the last Divya Desam sung by Nammazhwar.",
     "maps_url": "https://maps.google.com/?q=Appakkudathan+Temple+Koviladi",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koviladi1.jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Koviladi1.jpg"
+    }
   },
   {
     "number": 7,
@@ -118,7 +124,13 @@
     "posture": "Standing (East)",
     "importance": "Where Lord Vishnu blessed Shiva with freedom from Brahmahatya Dosham. Sung by Thirumangai Azhwar.",
     "maps_url": "https://maps.google.com/?q=Harasabavimochana+Perumal+Temple+Kandiyur",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hara_Saabha_Vimochana_Perumal_.jpg?width=1200",
+    "image_credit": {
+      "author": "Jamstechs",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hara_Saabha_Vimochana_Perumal_.jpg"
+    }
   },
   {
     "number": 8,
@@ -131,7 +143,13 @@
     "posture": "Standing (East)",
     "importance": "Where the devas gathered to pray for rescue from Hiranyaksha; associated with Varaha Avatara and King Ambarisha.",
     "maps_url": "https://maps.google.com/?q=Jagathrakshaga+Perumal+Temple+Aduthurai",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aduthurai_perumal1.jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aduthurai_perumal1.jpg"
+    }
   },
   {
     "number": 9,
