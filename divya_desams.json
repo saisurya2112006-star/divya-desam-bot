@@ -371,7 +371,13 @@
     "posture": "Reclining / Sitting / Standing",
     "importance": "Unique Divya Desam comprising three closely situated temples in Thanjavur sung collectively as one.",
     "maps_url": "https://maps.google.com/?q=Thanjai+Mamani+Kovil+Thanjavur",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manikundra_Perumal_temple,_Thanjavur_(3).jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Manikundra_Perumal_temple,_Thanjavur_(3).jpg"
+    }
   },
   {
     "number": 21,
@@ -384,7 +390,13 @@
     "posture": "Sitting (West)",
     "importance": "Named after Nandi (Shiva's bull), who performed penance here to remove a curse. Sung by Thirumangai Azhwar.",
     "maps_url": "https://maps.google.com/?q=Nathan+Kovil+Kumbakonam",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nathankovil_(1).jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nathankovil_(1).jpg"
+    }
   },
   {
     "number": 22,
@@ -397,7 +409,13 @@
     "posture": "Reclining (East)",
     "importance": "Dedicated to Shukra (Venus), where Lord Vishnu restored Shukracharya's eyesight after Vamana Avatara.",
     "maps_url": "https://maps.google.com/?q=Kola+Vil+Ramar+Temple+Thiruvelliyankudi",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvelliyangudi_(13).jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Thiruvelliyangudi_(13).jpg"
+    }
   },
   {
     "number": 23,
