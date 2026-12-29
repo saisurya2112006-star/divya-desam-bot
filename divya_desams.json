@@ -1281,7 +1281,13 @@
     "posture": "Standing (East)",
     "importance": "Birthplace of Sri Rama on the banks of the Sarayu River; one of the seven sacred Mukti Kshetrams.",
     "maps_url": "https://maps.google.com/?q=Ram+Janmabhoomi+Ayodhya",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/RamMandirAyodhya.jpg?width=1200",
+    "image_credit": {
+      "author": "Abdul7812",
+      "license": "CC0 1.0 (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RamMandirAyodhya.jpg"
+    }
   },
   {
     "number": 69,
@@ -1788,7 +1794,13 @@
     "posture": "Standing (East)",
     "importance": "Twin temples forming the fourth and fifth Nava Tirupathi shrines; dedicated to Rahu and Ketu.",
     "maps_url": "https://maps.google.com/?q=Irattai+Tirupathi+Temple+Thoothukudi",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aravinda_Lochanar_temple2.jpg?width=1200",
+    "image_credit": {
+      "author": "Wikimedia Commons contributor (see file page)",
+      "license": "See Wikimedia Commons file page",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aravinda_Lochanar_temple2.jpg"
+    }
   },
   {
     "number": 96,
