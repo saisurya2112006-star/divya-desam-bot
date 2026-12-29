@@ -454,7 +454,13 @@
     "posture": "Reclining (South)",
     "importance": "Features the smallest reclining deity (Bala Sayana Perumal) among all 108 Divya Desams, blessing Sage Vyaghrapada.",
     "maps_url": "https://maps.google.com/?q=Kripa+Samudra+Perumal+Temple+Sirupuliyur",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiruchirupuliur4.jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Tiruchirupuliur4.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tiruchirupuliur4.jpg"
+    }
   },
   {
     "number": 26,
@@ -480,7 +486,13 @@
     "posture": "Reclining (East)",
     "importance": "One of the Pancharanga Kshetrams, where Chandra regained his waning brilliance by worshipping the Lord.",
     "maps_url": "https://maps.google.com/?q=Parimala+Ranganatha+Perumal+Temple+Mayiladuthurai",
-    "image_url": ""
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parimala_Ranganathar_temple,_Thiruindalur_(20).jpg?width=1200",
+    "image_credit": {
+      "author": "Ssriram mt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Parimala_Ranganathar_temple,_Thiruindalur_(20).jpg"
+    }
   },
   {
     "number": 28,
